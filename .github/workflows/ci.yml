@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    # Даалгавар 3: Java 17 + 21 матриц
+    strategy:
+      fail-fast: false
+      matrix:
+        java: [17, 21]
+
+    steps:
+      - name: Кодыг татаж авах
+        uses: actions/checkout@v4
+
+      # Даалгавар 1 & 3: JDK тохируулах (матриц хувилбараар)
+      - name: JDK ${{ matrix.java }} тохируулах
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ matrix.java }}
+          distribution: temurin
+          cache: maven
+
+      # Даалгавар 1 & 5: тест + JaCoCo coverage gate ажиллуулах
+      - name: Тест ажиллуулах (mvn verify)
+        run: mvn -B verify
+
+      # Даалгавар 5: JaCoCo тайланг artifact болгож хадгалах
+      - name: JaCoCo тайлан upload хийх
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-java${{ matrix.java }}
+          path: target/site/jacoco/

@@ -1,0 +1,27 @@
+# Бонус даалгавар 1 — Dependabot идэвхжүүлэх
+# Maven болон GitHub Actions хамаарлуудыг автоматаар шинэчлэнэ
+
+version: 2
+updates:
+
+  # Maven хамаарлууд
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - java
+
+  # GitHub Actions хамаарлууд
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - ci

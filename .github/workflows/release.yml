@@ -1,0 +1,54 @@
+name: Release
+
+# Бонус даалгавар 3: git tag-ээр trigger хийгдэнэ
+# жишээ: git tag v1.0.0 && git push origin v1.0.0
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write   # GitHub Release үүсгэхэд шаардлагатай
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Кодыг татаж авах
+        uses: actions/checkout@v4
+
+      - name: JDK 21 тохируулах
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      - name: Release JAR build хийх
+        run: mvn -B clean package -DskipTests
+
+      # Үүсэх JAR-ийн нэрийг тодорхойлох
+      - name: JAR замыг тодорхойлох
+        id: jar
+        run: echo "path=$(ls target/*.jar | grep -v 'original')" >> $GITHUB_OUTPUT
+
+      # GitHub Release үүсгэж JAR-г хавсаргах
+      - name: GitHub Release үүсгэх
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
+          body: |
+            ## 🚀 Lab 15 — Release ${{ github.ref_name }}
+
+            Автоматаар GitHub Actions-ээр үүсгэгдсэн.
+
+            ### Татаж авах
+            Доорх JAR файлыг татаж аваад ажиллуулна уу:
+            ```bash
+            java -jar lab15-starter-*.jar
+            ```
+          files: ${{ steps.jar.outputs.path }}
+          draft: false
+          prerelease: false
