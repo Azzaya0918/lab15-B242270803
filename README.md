@@ -1,8 +1,8 @@
 # Lab 15 — Git Workflow + GitHub Actions CI/CD
 
 **Хичээл:** F.CSM311 Программ хангамжийн бүтээлт  
-**Оюутан:** `<таны нэр>`  
-**Оюутны дугаар:** `<таны ID>`
+**Оюутан:** `<Б. Аззаяа>`  
+**Оюутны дугаар:** `<B242270803>`
 
 ---
 
@@ -85,3 +85,5 @@ git tag v1.0.0
 git push origin v1.0.0
 # → Release workflow автоматаар ажиллана
 ```
+ 
+## Reverse String Feature 
