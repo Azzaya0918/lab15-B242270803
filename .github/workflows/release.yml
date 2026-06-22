@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Кодыг татаж авах
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: JDK 21 тохируулах
         uses: actions/setup-java@v4
